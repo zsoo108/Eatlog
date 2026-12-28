@@ -1,5 +1,7 @@
 # EatLog 개발 환경
 
+[**EatLog 사이트 바로가기 ↗**](https://eatlog-jisoo.vercel.app/)
+
 EatLog는 식당 운영자를 위한 B2B CRM과 고객의 음식점 탐색·예약·웨이팅·혜택 이용을 한 서비스에 묶는 팀 프로젝트입니다. 한 계정에서 고객 모드와 권한이 있는 매장 모드를 전환합니다. Google·Naver·Kakao 인증 경로와 mock 본인확인, 예약·웨이팅·방문·가상 POS의 백엔드 일부가 구현되어 있습니다. 웹은 소셜 시작·첫 가입·계정 연결 흐름을 API에 연결했고, 로컬 개발 DB에서 Kakao 신규 가입 1건을 확인했습니다. Google·Naver 실제 왕복과 기존 로컬 계정 이행은 남아 있습니다. 예약·CRM 데이터 화면은 아직 시안입니다. MVP 범위와 운영 정책은 아직 결정되지 않았습니다.
 
 팀원이 최신 `main`을 받은 뒤 따라 할 Git·DB·제공자 설정·담당별 확인 절차는 [2026-12-04 소셜 인증 인계](docs/team/social-auth-handoff-2026-12-04.md)에 있습니다. 각자 API 포트가 다를 때의 웹 프록시·콜백 설정은 [2026-12-07 로그인 환경 인계](docs/team/login-environment-handoff-2026-12-07.md)를 따릅니다.
