@@ -1,0 +1,12 @@
+**
+!apps/web/package*.json
+!apps/web/index.html
+!apps/web/tsconfig.json
+!apps/web/vite.config.ts
+!apps/web/public/**
+!apps/web/src/**
+!deploy/personal/nginx.conf
+**/.env*
+**/node_modules
+**/dist
+**/.git
