@@ -1,4 +1,10 @@
-# EatLog 개발 환경
+# EatLog
+
+[웹에서 체험하기](https://eatlog-jisoo.vercel.app/) · [공유형 Docker 실행](deploy/personal/overview-frontend.md) · [독립형 Docker 실행](deploy/personal/standalone.md)
+
+개인 배포는 Vercel 웹과 Railway API·PostgreSQL을 사용합니다. 공유형 Docker는 같은 매장 데이터를 조회하며 독립형은 별도 로컬 DB를 사용합니다.
+
+## 개발 환경
 
 [**EatLog 사이트 바로가기 ↗**](https://eatlog-jisoo.vercel.app/)
 
