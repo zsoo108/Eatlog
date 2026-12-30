@@ -2,18 +2,19 @@
 
 저장소 루트에서 PowerShell로 실행한다. 팀 환경과 개발 DB는 사용하지 않는다.
 다른 PC에서는 이 폴더의 compose.yaml만 복사한 뒤 해당 폴더에서 첫 줄을 건너뛰고 실행한다.
-Docker Desktop과 Python이 필요하다. Python은 최초 비밀값 생성에만 사용한다.
+기본 실행에는 Docker Desktop과 `compose.yaml`만 필요하다. AI·소셜 로그인을 쓸 때만 같은 폴더에 개인 `.env`를 둔다.
+
+- 새 DB는 `init`이 DB 비밀번호와 본인 확인용 키를 자동 생성해 `credentials` 볼륨에 저장한다. `init`이 종료 코드 0으로 끝나면 정상이다.
+- 구버전 DB는 첫 전환 때 원래 `POSTGRES_PASSWORD`와 `EATLOG_PERSON_KEY_SECRET`이 든 기존 배포용 `.env`를 사용한다. 두 값이 없으면 초기화가 중단된다. 이후에는 볼륨에 저장한 값을 사용한다.
+- DB와 `credentials` 볼륨을 함께 보관한다. 비밀값을 확인하거나 공유할 필요가 없다.
 
 ```powershell
 Set-Location deploy/personal
-if (!(Test-Path .env)) {
-    python -c "import secrets; f=open('.env','x'); print('POSTGRES_PASSWORD='+secrets.token_hex(32), 'EATLOG_PERSON_KEY_SECRET='+secrets.token_hex(32), sep=chr(10),file=f); f.close()"
-}
 docker compose config -q
 docker compose pull
-docker compose up -d --wait
+docker compose up -d
 docker compose ps
-curl.exe -fsS http://localhost/api/health
+curl.exe --retry 10 --retry-connrefused --retry-delay 3 -fsS http://localhost/api/health
 ```
 
 [웹](http://localhost/)은 127.0.0.1의 80번 포트에만 바인딩한다. HTTP용 쿠키 설정이므로 외부에 공개하지 않는다.
@@ -44,7 +45,7 @@ DB와 함께 보관하고 이미지와 저장소에는 포함하지 않는다.
 기존 계정과 매장 권한은 가져오지 않는다. 로컬 비밀번호 로그인은 계속 꺼 둔다.
 
 ```powershell
-docker compose up -d --wait
+docker compose up -d
 ./seed.ps1 -SignupOnly
 ```
 
@@ -55,8 +56,8 @@ docker compose up -d --wait
 - 네이버 `http://localhost/auth/naver/callback`
 - 카카오 `http://localhost/auth/kakao/callback`
 
-AI는 개인 .env에서 OPENAI_API_KEY, EATLOG_OPENAI_MODEL, TAVILY_API_KEY를 읽는다.
-개인 .env를 변경한 뒤 `docker compose up -d --wait`로 반영한다.
+AI 및 소셜 로그인 설정은 [통합 .env 예시](overview-backend.md)를 참고한다.
+개인 .env를 변경한 뒤 `docker compose up -d`로 반영한다.
 루트 개발 환경의 .env를 변경해도 개인 환경은 자동 갱신되지 않는다.
 
 ## 공개 이미지 갱신
