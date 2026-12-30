@@ -6,12 +6,14 @@
 
 ## Docker로 실행하기
 
-Docker Desktop을 켜고 [compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 빈 폴더에 저장하세요. 해당 폴더에서 **Git Bash**를 열고 실행하면 준비가 끝난 뒤 브라우저에 [EatLog](http://localhost/)가 열립니다.
+Docker Desktop을 켜고 [compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 빈 폴더에 저장하세요. 해당 폴더에서 **Git Bash**를 열고 아래 명령어를 실행하세요.
 
 ```bash
 docker-compose pull
-docker-compose up -d --wait && start http://localhost/
+docker-compose up -d
 ```
+
+실행 후 브라우저에서 [http://localhost/](http://localhost/)를 여세요.
 
 새 설치는 `.env` 없이 실행됩니다. AI와 소셜 로그인 등은 [환경 변수 설정](deploy/personal/standalone.md)을 참고하세요. 로컬 DB에는 개인 배포의 가상 매장 100곳이 포함되지 않습니다.
 
