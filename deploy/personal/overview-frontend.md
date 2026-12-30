@@ -1,60 +1,153 @@
-# EatLog | zsoo108/eatlog-frontend
+# 🐳 Docker 실행 가이드
 
-React와 Vite로 빌드한 고객·매장 화면을 Nginx로 제공한다. 같은 주소의 `/api/` 요청은 [FastAPI 백엔드](https://hub.docker.com/r/zsoo108/eatlog-backend)로 전달한다.
+🔗 Docker로 **EatLog 매장 예약·웨이팅 및 AI 챗봇 서비스**를 실행하는 방법입니다.
 
-## Docker Compose로 실행하기
+---
 
-Docker Desktop을 실행하고 Windows 명령 프롬프트(CMD)를 연다. 아래 명령은 새 설치 기준이다. 웹과 API 중 어느 이미지에서 시작해도 같은 Compose 파일로 두 서비스와 PostgreSQL 17을 함께 실행한다.
+## ⚠️ 실행 환경 안내 (필독)
 
-### 1. 프로젝트 폴더 만들기
+| 환경 | 지원 범위 |
+| --- | --- |
+| Windows Docker Desktop (amd64) | ✅ 웹·API 실행 확인 |
+| macOS (Apple Silicon) | ⚠️ ARM64 전용 이미지 없음 |
+| Linux (arm64) | ⚠️ ARM64 전용 이미지 없음 |
 
-```cmd
-mkdir C:\project\eatlog
-cd /d C:\project\eatlog
+---
+
+## 🔧 사전 준비 (필수)
+
+- Docker Desktop (Docker Compose 포함)
+- Git Bash (Windows 기준)
+- [배포용 compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.yaml) 다운로드
+
+**새 설치는 `.env` 없이 3단계로 진행할 수 있습니다.** AI·소셜 로그인은 2단계를 참고하세요.
+
+---
+
+## 0️⃣ 프로젝트 실행 폴더 생성
+
+예시 폴더 `C:/project`를 만듭니다. 폴더 이름과 위치는 자유롭게 정할 수 있습니다.
+
+---
+
+## 1️⃣ compose.yaml 파일 다운로드
+
+[GitHub에서 compose.yaml 다운로드](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.yaml)
+
+다운로드한 파일을 프로젝트 폴더에 넣습니다.
+
+```text
+C:/project
+└─ compose.yaml
 ```
 
-### 2. GitHub에서 Compose 파일 받기
+---
 
-[개인 배포용 compose.yaml](https://github.com/zsoo108/Eatlog/blob/main/deploy/personal/compose.yaml)을 받는다. 저장소 루트의 개발용 파일은 PostgreSQL만 실행한다.
+## 2️⃣ 환경 변수 설정 (선택)
 
-```cmd
-curl.exe -fL -o compose.yaml https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.yaml
+### 2-1. .env 파일 생성
+
+`compose.yaml`과 같은 폴더에 `.env` 파일을 만듭니다.
+
+```text
+C:/project
+├─ compose.yaml
+└─ .env
 ```
 
-다운로드에 실패하면 파일 접근 권한과 주소를 확인한다. 다음 단계는 다운로드가 성공한 뒤 진행한다.
+### 2-2. .env 파일 내용
 
-### 3. 같은 폴더에 .env 만들기
-
-아래 명령은 Windows PowerShell을 CMD에서 호출해 DB 비밀번호와 본인확인용 비밀키를 각각 생성한다. 기존 .env는 유지한다.
-
-```cmd
-powershell.exe -NoProfile -Command "if (!(Test-Path .env)) { $rng=[Security.Cryptography.RandomNumberGenerator]::Create(); function New-EatLogSecret { $b=New-Object byte[] 32; $rng.GetBytes($b); [BitConverter]::ToString($b).Replace('-','') }; [IO.File]::WriteAllLines((Join-Path (Get-Location) '.env'),[string[]]@(('POSTGRES_PASSWORD=' + (New-EatLogSecret)),('EATLOG_PERSON_KEY_SECRET=' + (New-EatLogSecret)))); $rng.Dispose() }"
-```
-
-기본 실행에는 이 두 값이 필요하다. AI를 사용하려면 `notepad .env`로 파일을 열어 아래 항목에 실행하는 사람의 키와 사용 가능한 모델 ID를 입력한다. Tavily는 웹 검색에 사용한다.
+아래 내용을 **한 번에 복사**한 뒤 사용할 기능의 키만 입력하세요. OpenAI 모델은 **GPT-6 Luna**를 추천합니다.
 
 ```dotenv
+# OpenAI · 고객·매장 챗봇
 OPENAI_API_KEY=
-EATLOG_OPENAI_MODEL=
+EATLOG_OPENAI_MODEL=gpt-6-luna
+
+# Tavily · 매장 챗봇의 상권·메뉴 가격·외식 트렌드 조사
 TAVILY_API_KEY=
+
+# Google 로그인
+EATLOG_GOOGLE_CLIENT_ID=
+EATLOG_GOOGLE_CLIENT_SECRET=
+
+# Kakao 로그인 및 외부 매장 검색 (REST API 키)
+EATLOG_KAKAO_CLIENT_ID=
+EATLOG_KAKAO_CLIENT_SECRET=
+
+# Naver 로그인
+EATLOG_NAVER_CLIENT_ID=
+EATLOG_NAVER_CLIENT_SECRET=
+
+# 선택 기능 · 최신 compose.yaml 필요
+# Manus · 보고서 편집
+MANUS_API_KEY=
+
+# DeepSeek · 분석 검토 (사용 시 DEEPSEEK_ENABLED=true)
+ORCAROUTER_API_KEY=
+ORCAROUTER_BASE_URL=https://api.orcarouter.ai/v1
+DEEPSEEK_ENABLED=false
+DEEPSEEK_MODEL=deepseek/deepseek-v4.1-flash-1214-free
+
+# Jev · 매장 챗봇 질문 분류 (사용 시 JEV_MODE=active)
+OPENCODE_API_KEY=
+JEV_MODE=off
 ```
 
-.env는 공개하거나 Git에 올리지 않는다. 기존 DB 사용 중에는 생성한 두 값을 유지한다.
+---
 
-### 4. 실행하고 접속하기
+## 3️⃣ Git Bash 실행
 
-```cmd
-docker compose config -q
-docker compose pull
-docker compose up -d --wait
-docker compose ps
-start http://localhost
+Docker Desktop을 켜고 `compose.yaml`이 있는 폴더에서 **Git Bash**를 엽니다.
+
+---
+
+## 4️⃣ 서버 최신 이미지 다운로드 및 실행
+
+> **구버전 DB를 처음 이전할 때만** 기존 `POSTGRES_PASSWORD`와 `EATLOG_PERSON_KEY_SECRET`이 있는 원래 `.env`를 사용하세요.
+
+```bash
+docker-compose pull
+docker-compose up -d
 ```
 
-[웹 화면](http://localhost/)과 [API 상태](http://localhost/api/health)를 확인한다. 80번 포트가 비어 있어야 한다. 이미지가 없다면 `up`이 자동으로 내려받으므로 최초 실행 시 `pull`은 생략할 수 있다.
+새 DB는 `init`이 두 값을 자동 생성해 Docker 볼륨에 보관합니다. `init`이 `Exited (0)`으로 표시되면 정상입니다.
 
-### 처음 실행할 때
+---
 
-새 DB에는 가상 매장과 계정이 없다. 매장 사진과 예제 데이터, 소셜 가입용 가상 인증 코드를 준비하려면 [개인 배포 안내](https://github.com/zsoo108/Eatlog/blob/main/deploy/personal/README.md)를 참고한다. 시드 작업에는 전체 저장소가 필요하다. 소셜 로그인은 개인 OAuth 앱 설정과 콜백 등록이 필요하다.
+## 5️⃣ 실행 중인 서비스 중지
 
-이 구성은 개인 PC의 localhost 전용이다. 종료할 때는 같은 폴더에서 `docker compose down`을 실행한다. DB와 미디어를 보존하려면 `-v`를 붙이지 않는다.
+전체 종료
+
+```bash
+docker-compose down
+```
+
+컨테이너만 중지
+
+```bash
+docker-compose stop
+```
+
+---
+
+## 6️⃣ 중지 후 다시 실행
+
+```bash
+docker-compose up -d
+```
+
+---
+
+## 7️⃣ 서비스 접속
+
+브라우저에서 [http://localhost/](http://localhost/)를 엽니다.
+
+---
+
+## 📌 참고 사항
+
+- DB와 비밀값을 유지하려면 `docker-compose down -v`를 사용하지 마세요.
+- `.env` 파일은 GitHub에 올리지 마세요.
+- API 키는 반드시 **본인의 키**를 사용하세요.
+- [소셜 로그인 및 예제 매장 설정 안내](https://github.com/zsoo108/Eatlog/blob/main/deploy/personal/README.md)
