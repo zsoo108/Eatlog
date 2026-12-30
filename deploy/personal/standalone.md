@@ -21,7 +21,7 @@
 | **Docker Desktop** (Compose 포함) | PC에서 웹·API·DB 컨테이너를 실행합니다. |
 | **Git Bash** (Windows 기준) | 실행 폴더에서 Docker 명령어를 입력하는 터미널입니다. |
 | [**compose.yaml 다운로드**](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) | 웹·API·DB를 한 번에 실행하고 서로 연결하는 설정 파일입니다. |
-| **`.env`** (선택) | AI 챗봇·소셜 로그인·외부 매장 검색을 사용할 때 필요한 키를 입력합니다. |
+| **`.env`** | AI 챗봇·보고서·소셜 로그인·외부 매장 검색에 필요한 키를 입력합니다. |
 
 ---
 
@@ -48,7 +48,7 @@ C:/project
 
 ### 2-1. .env 파일 생성
 
-`compose.yaml`과 같은 폴더에 `.env` 파일을 만듭니다.
+AI·소셜 로그인·외부 매장 검색을 사용하려면 `compose.yaml`과 같은 폴더에 `.env` 파일을 만듭니다.
 
 ```text
 C:/project
@@ -145,8 +145,7 @@ docker-compose up -d
 
 ## 📌 참고 사항
 
-- 로컬 DB에는 개인 배포의 가상 매장 100곳이 포함되지 않습니다.
-- DB와 비밀값을 유지하려면 `docker-compose down -v`를 사용하지 마세요.
-- `.env` 파일은 GitHub에 올리지 마세요.
-- API 키는 반드시 **본인의 키**를 사용하세요.
+- 처음 설치하면 매장 목록이 비어 있습니다. 가상 매장 100곳은 별도로 등록해야 합니다.
+- 데이터를 유지하려면 `docker-compose down`으로 종료하세요. `-v`를 붙이면 저장된 매장·예약·사진과 인증 정보가 삭제됩니다.
+- API 키는 본인의 키를 사용하고, 키가 담긴 `.env` 파일은 다른 사람과 공유하지 마세요.
 - [소셜 로그인 및 예제 매장 설정 안내](https://github.com/zsoo108/Eatlog/blob/main/deploy/personal/README.md)
