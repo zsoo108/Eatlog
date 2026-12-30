@@ -1,6 +1,6 @@
 # EatLog 개인 PC용 Docker 배포
 
-[Docker 실행 가이드](standalone.md) · 개인 배포의 가상 매장 100곳은 자동으로 포함되지 않습니다.
+[Docker 실행 가이드](standalone.md) · 가상 매장 100곳과 메뉴·사진이 빈 DB에 자동 등록됩니다.
 
 ## Docker로 실행하기 (로컬 DB)
 
@@ -27,24 +27,17 @@ API는 PostgreSQL 준비 후 스키마를 적용한다. API 복제본은 하나�
 
 개인 .env는 이 폴더에서만 관리한다. 루트 .env를 복사하지 않는다. 기존 볼륨을 재사용할 때 비밀번호와 개인 식별용 키를 유지한다.
 Compose는 셸 환경변수를 우선하므로 팀 키가 설정된 셸에서는 실행하지 않는다.
-기본 DB는 비어 있다. 매장 데이터와 이미지, OAuth 앱, AI 키는 자동으로 가져오지 않는다.
+API 시작 시 매장이 하나라도 있으면 자동 등록을 건너뛴다. OAuth 앱과 AI 키는 별도로 설정한다.
 필요한 개인 설정만 compose.yaml의 변수명에 맞춰 추가한다. 소셜 앱에는 공급자별로
 http://localhost/auth/google/callback 등의 콜백도 등록해야 한다.
 
 이 폴더에서 `docker compose down`으로 중지한다. 데이터와 미디어 볼륨을 유지하려면 -v 옵션을 사용하지 않는다.
 
-## 개인 PC에서 가상 매장과 가입 코드 준비
+## 가상 매장과 가입 코드
 
-이 단계는 저장소 전체가 있는 PC에서 실행한다. 작업 폴더는 `deploy/personal`이다.
-스크립트는 개인 DB의 식별자를 확인하고 개인 볼륨에 가상 매장과 메뉴 사진을 등록한다.
-시드 소유권 기록과 가상 본인확인 코드는 이 폴더의 Git 제외 경로인 `.private`에 보관한다.
-DB와 함께 보관하고 이미지와 저장소에는 포함하지 않는다.
+가상 매장 등록에 별도 명령은 필요 없다. 등록 기록은 `seed_state` 볼륨에 저장한다.
 
-```powershell
-./seed.ps1
-```
-
-소셜 가입 실습 시에만 개인 .env에 `EATLOG_AUTH_DEV_MODE=1`을 추가한다.
+소셜 가입 실습에는 저장소 전체가 필요하다. `deploy/personal` 폴더에서 진행한다. 소셜 가입 실습 시에만 개인 .env에 `EATLOG_AUTH_DEV_MODE=1`을 추가한다.
 기존 계정과 매장 권한은 가져오지 않는다. 로컬 비밀번호 로그인은 계속 꺼 둔다.
 
 ```powershell
@@ -62,6 +55,14 @@ docker compose up -d
 AI 및 소셜 로그인 설정은 [통합 .env 예시](standalone.md)를 참고한다.
 개인 .env를 변경한 뒤 `docker compose up -d`로 반영한다.
 루트 개발 환경의 .env를 변경해도 개인 환경은 자동 갱신되지 않는다.
+
+## 가상 매장 포함 이미지 빌드
+
+저장소 루트에서 다음 명령을 실행한다. API를 변경하면 먼저 demo.Dockerfile의 기반 이미지 다이제스트를 갱신하고 새 태그를 두 Compose 파일에 반영한다.
+
+```powershell
+docker build -f deploy/personal/demo.Dockerfile -t zsoo108/eatlog-backend:demo-100-v1 .
+```
 
 ## 공개 이미지 갱신
 
