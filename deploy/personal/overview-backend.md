@@ -145,7 +145,6 @@ docker-compose up -d
 
 ## 📌 참고 사항
 
-- 첫 실행 시 빈 DB에 가상 매장 100곳과 메뉴·사진이 자동 등록됩니다. 기존 매장이 있으면 건너뜁니다.
 - 데이터를 유지하려면 `docker-compose down`으로 종료하세요. `-v`를 붙이면 저장된 매장·예약·사진과 인증 정보가 삭제됩니다.
 - API 키는 본인의 키를 사용하고, 키가 담긴 `.env` 파일은 다른 사람과 공유하지 마세요.
 - [소셜 로그인 설정 안내](https://github.com/zsoo108/Eatlog/blob/main/deploy/personal/README.md)
