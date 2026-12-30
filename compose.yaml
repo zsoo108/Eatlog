@@ -1,7 +1,7 @@
 name: eatlog-personal-local
 services:
   init:
-    image: zsoo108/eatlog-backend:latest
+    image: zsoo108/eatlog-backend:demo-100-v2
     user: "0:0"
     network_mode: none
     read_only: true
@@ -60,7 +60,7 @@ services:
       timeout: 3s
       retries: 30
   api:
-    image: ${API_IMAGE:-zsoo108/eatlog-backend:demo-100-v1}
+    image: ${API_IMAGE:-zsoo108/eatlog-backend:demo-100-v2}
     restart: unless-stopped
     depends_on:
       db:
@@ -113,7 +113,7 @@ services:
       start_period: 10m
       retries: 20
   web:
-    image: ${WEB_IMAGE:-zsoo108/eatlog-frontend:latest}
+    image: ${WEB_IMAGE:-zsoo108/eatlog-frontend:demo-100-v2}
     restart: unless-stopped
     depends_on:
       api:
