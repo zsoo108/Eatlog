@@ -16,6 +16,20 @@
 
 한 계정으로 고객 모드와 매장 모드를 오갈 수 있습니다. 매장 모드에서는 소속과 역할에 따라 허용된 매장의 업무만 처리할 수 있습니다.
 
+### 🖥️ 주요 화면
+
+<table>
+  <thead>
+    <tr><th width="240">고객 · 좌석 선택</th><th width="720">매장 · 운영 대시보드와 AI 매출 분석</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="docs/previews/eatlog-seat.webp"><img src="docs/previews/eatlog-seat.webp" width="210" alt="고객이 EatLog AI에서 예약 가능한 테이블을 선택하는 화면"></a></td>
+      <td align="center"><a href="docs/previews/eatlog-sales.webp"><img src="docs/previews/eatlog-sales.webp" width="622" alt="매장 대시보드에서 최근 7일간의 방문 건수와 결제액을 확인하는 화면"></a></td>
+    </tr>
+  </tbody>
+</table>
+
 ### 🍴 고객 모드 · 식당을 찾고 방문하기
 
 1. **매장 탐색**　지역과 음식 종류, 가격대로 매장을 찾고 메뉴와 사진을 살펴봅니다.
