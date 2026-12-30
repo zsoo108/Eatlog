@@ -9,7 +9,6 @@
 기본 실행에는 Docker Desktop과 `compose.yaml`만 필요하다. AI·소셜 로그인을 쓸 때만 같은 폴더에 개인 `.env`를 둔다.
 
 - 새 DB는 `init`이 DB 비밀번호와 본인 확인용 키를 자동 생성해 `credentials` 볼륨에 저장한다. `init`이 종료 코드 0으로 끝나면 정상이다.
-- 구버전 DB는 첫 전환 때 원래 `POSTGRES_PASSWORD`와 `EATLOG_PERSON_KEY_SECRET`이 든 기존 배포용 `.env`를 사용한다. 두 값이 없으면 초기화가 중단된다. 이후에는 볼륨에 저장한 값을 사용한다.
 - DB와 `credentials` 볼륨을 함께 보관한다. 비밀값을 확인하거나 공유할 필요가 없다.
 
 ```powershell
