@@ -6,7 +6,57 @@
 
 ## Docker로 실행하기
 
-Docker Desktop을 켜고 [compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 빈 폴더에 저장하세요. 해당 폴더에서 **Git Bash**를 열고 아래 명령어를 실행하세요.
+Docker Desktop을 켜고 [compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 빈 폴더에 저장하세요. 새 설치 시 DB 비밀번호는 자동 생성됩니다.
+
+### .env 파일 설정
+
+AI·소셜 로그인·외부 매장 검색을 사용하려면 `compose.yaml`과 같은 폴더에 `.env`를 만드세요. 기본 실행만 할 때는 이 단계를 건너뛰세요.
+
+```text
+C:/project
+├─ compose.yaml
+└─ .env
+```
+
+아래 내용을 한 번에 복사하고 사용할 기능에 본인의 키를 입력하세요. OpenAI 추천 모델은 **GPT-6 Luna**입니다. 실제 `.env`는 GitHub에 올리지 마세요.
+
+```dotenv
+# OpenAI · 고객·매장 챗봇
+OPENAI_API_KEY=
+EATLOG_OPENAI_MODEL=gpt-6-luna
+
+# Tavily · 매장 챗봇의 상권·메뉴 가격·외식 트렌드 조사
+TAVILY_API_KEY=
+
+# Google 로그인
+EATLOG_GOOGLE_CLIENT_ID=
+EATLOG_GOOGLE_CLIENT_SECRET=
+
+# Kakao 로그인 및 외부 매장 검색 (REST API 키)
+EATLOG_KAKAO_CLIENT_ID=
+EATLOG_KAKAO_CLIENT_SECRET=
+
+# Naver 로그인
+EATLOG_NAVER_CLIENT_ID=
+EATLOG_NAVER_CLIENT_SECRET=
+
+# Manus · 보고서 편집
+MANUS_API_KEY=
+
+# DeepSeek · 분석 검토 (사용 시 DEEPSEEK_ENABLED=true)
+ORCAROUTER_API_KEY=
+ORCAROUTER_BASE_URL=https://api.orcarouter.ai/v1
+DEEPSEEK_ENABLED=false
+DEEPSEEK_MODEL=deepseek/deepseek-v4.1-flash-1214-free
+
+# Jev · 매장 챗봇 질문 분류 (사용 시 JEV_MODE=active)
+OPENCODE_API_KEY=
+JEV_MODE=off
+```
+
+### 실행
+
+해당 폴더에서 **Git Bash**를 열고 아래 명령어를 실행하세요.
 
 ```bash
 docker-compose pull
@@ -15,7 +65,7 @@ docker-compose up -d
 
 실행 후 브라우저에서 [http://localhost/](http://localhost/)를 여세요.
 
-새 설치는 `.env` 없이 실행됩니다. AI와 소셜 로그인 등은 [환경 변수 설정](deploy/personal/standalone.md)을 참고하세요. 로컬 DB에는 개인 배포의 가상 매장 100곳이 포함되지 않습니다.
+로컬 DB에는 개인 배포의 가상 매장 100곳이 포함되지 않습니다.
 
 ## 개발 환경
 
