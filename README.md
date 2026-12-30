@@ -93,13 +93,24 @@ OPENCODE_API_KEY=
 JEV_MODE=off
 ```
 
+소셜 로그인을 사용하려면 각 서비스의 개발자 콘솔에서 `.env`에 입력한 키와 같은 앱에 아래 복귀 주소를 등록하세요.
+
+| 서비스 | Docker용 리다이렉트 URI |
+| --- | --- |
+| Google | `http://localhost/auth/google/callback` |
+| 네이버 | `http://localhost/auth/naver/callback` |
+| 카카오 | `http://localhost/auth/kakao/callback` |
+
 [소셜 로그인 설정 방법](deploy/personal/README.md)
 
 </details>
 
 ### 3️⃣ 서비스 실행
 
-`compose.yaml`이 있는 폴더에서 **Git Bash**를 열고 실행하세요.
+1. Docker Desktop을 실행합니다.
+2. 파일 탐색기에서 `compose.yaml`을 저장한 폴더(예시 `C:\project`)를 엽니다.
+3. 폴더 안의 빈 곳을 우클릭하고 **Open Git Bash here**를 선택합니다. 메뉴가 보이지 않으면 **더 많은 옵션 표시**를 누릅니다.
+4. 열린 **Git Bash 창의 `$` 뒤에** 아래 명령어를 한 줄씩 붙여넣고 **Enter**를 누릅니다. 첫 번째 명령이 끝나면 두 번째 명령을 입력합니다.
 
 ```bash
 docker-compose pull
