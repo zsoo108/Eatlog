@@ -1,18 +1,6 @@
 # EatLog 개인 PC용 Docker 배포
 
-## 개인 웹 배포와 매장 목록 공유
-
-공유형은 Docker에서 웹만 실행합니다. Railway의 FastAPI와 PostgreSQL을 사용해 가상 매장 100곳을 포함한 공개 매장 정보를 조회합니다. DB 접속 정보는 서버에만 보관합니다.
-
-[compose.shared.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.shared.yaml)을 받아 같은 폴더에서 실행한다. 별도 DB, 매장 등록, `.env`가 필요 없다. 인터넷 연결이 필요하다.
-
-```bash
-docker-compose -f compose.shared.yaml up -d
-```
-
-[공유 화면](http://localhost:8180/)은 개인 배포 API의 공개 매장 목록·상세·사진을 조회한다. 소셜 로그인부터는 [개인 배포 사이트](https://eatlog-jisoo.vercel.app/)에서 이어서 사용한다. 예약 등 변경 사항은 그 사이트의 DB에 반영된다. 로컬에서는 공개 정보만 조회하며 로그인 세션을 공유하지 않는다.
-
-종료할 때는 `docker-compose -f compose.shared.yaml down`을 실행한다.
+[Docker 실행 가이드](standalone.md) · 개인 배포의 가상 매장 100곳은 자동으로 포함되지 않습니다.
 
 ## 독립 실행 (로컬 DB)
 
