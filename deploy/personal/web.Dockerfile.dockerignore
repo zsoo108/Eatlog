@@ -6,6 +6,7 @@
 !apps/web/public/**
 !apps/web/src/**
 !deploy/personal/nginx.conf
+!deploy/personal/social-web.patch
 **/.env*
 **/node_modules
 **/dist
