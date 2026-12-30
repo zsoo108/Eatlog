@@ -2,6 +2,8 @@
 
 ## 개인 웹 배포와 매장 목록 공유
 
+공유형은 Docker에서 웹만 실행합니다. Railway의 FastAPI와 PostgreSQL을 사용해 가상 매장 100곳을 포함한 공개 매장 정보를 조회합니다. DB 접속 정보는 서버에만 보관합니다.
+
 [compose.shared.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.shared.yaml)을 받아 같은 폴더에서 실행한다. 별도 DB, 매장 등록, `.env`가 필요 없다. 인터넷 연결이 필요하다.
 
 ```bash
@@ -70,7 +72,7 @@ docker compose up -d
 - 네이버 `http://localhost/auth/naver/callback`
 - 카카오 `http://localhost/auth/kakao/callback`
 
-AI 및 소셜 로그인 설정은 [통합 .env 예시](overview-backend.md)를 참고한다.
+AI 및 소셜 로그인 설정은 [통합 .env 예시](standalone.md)를 참고한다.
 개인 .env를 변경한 뒤 `docker compose up -d`로 반영한다.
 루트 개발 환경의 .env를 변경해도 개인 환경은 자동 갱신되지 않는다.
 
