@@ -149,6 +149,36 @@ docker-compose up -d
 
 ---
 
+## ❓ 자주 묻는 질문
+
+<details>
+<summary><strong>설치 없이 EatLog를 둘러볼 수 있나요?</strong></summary>
+
+[웹에서 바로 체험](https://eatlog-jisoo.vercel.app/)을 열면 됩니다. 내 PC에서 데이터를 따로 관리하고 싶다면 Docker로 실행하세요. 웹과 로컬의 계정·예약 기록은 서로 동기화되지 않습니다.
+
+</details>
+
+<details>
+<summary><strong>API 키가 없어도 실행할 수 있나요?</strong></summary>
+
+네. `compose.yaml`만으로 가상 매장 100곳과 메뉴·사진을 확인할 수 있습니다. 소셜 로그인, 외부 매장 검색, AI 챗봇과 보고서 기능은 사용할 서비스의 키를 `.env`에 입력한 뒤 `docker-compose up -d`를 다시 실행하세요.
+
+</details>
+
+<details>
+<summary><strong>소셜 로그인에서 주소 오류가 나면 어디를 확인하나요?</strong></summary>
+
+브라우저에서 [http://localhost/](http://localhost/)로 접속했는지 확인하세요. 각 개발자 콘솔에서 `.env`의 키를 발급한 앱을 열고, [Docker 실행 가이드](deploy/personal/standalone.md)의 복귀 주소와 등록된 주소가 정확히 일치하는지 비교하세요. `localhost`와 `127.0.0.1`은 서로 다른 주소입니다.
+
+</details>
+
+<details>
+<summary><strong>Docker를 종료하면 예약 기록도 사라지나요?</strong></summary>
+
+`docker-compose down`으로 종료하면 데이터가 남습니다. 같은 폴더에서 `docker-compose up -d`를 실행하면 이어서 사용할 수 있습니다. `down -v`는 데이터가 저장된 볼륨까지 삭제하므로 주의하세요.
+
+</details>
+
 ## 🛠️ 기술 스택
 
 <table>
