@@ -4,7 +4,7 @@
 
 **고객의 맛집 탐색부터 매장의 예약·웨이팅 관리까지**
 
-[🌐 웹에서 체험하기](https://eatlog-jisoo.vercel.app/)　·　[📥 compose.yaml 다운로드](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)　·　[📖 Docker 실행 가이드](deploy/personal/standalone.md)
+[🌐 웹에서 체험하기](https://eatlog-jisoo.vercel.app/)　·　[📄 compose.yaml 열기](compose.yaml)　·　[📖 Docker 실행 가이드](deploy/personal/standalone.md)
 
 </div>
 
@@ -30,7 +30,9 @@ EatLog는 고객과 식당 운영자가 함께 쓰는 웹 서비스입니다. �
 
 ### 1️⃣ 실행 폴더 준비
 
-Docker Desktop을 켜고 [**compose.yaml**](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 원하는 폴더에 저장하세요. 아래 예시는 Windows와 Git Bash 기준입니다.
+1. Docker Desktop을 켜고 실행 폴더를 만드세요. 예시 폴더는 `C:/project`입니다.
+2. [**compose.yaml 열기**](compose.yaml)를 클릭한 뒤 파일 오른쪽 위의 **⬇ Download raw file** 버튼을 누르세요.
+3. 내려받은 `compose.yaml`을 실행 폴더에 넣으세요.
 
 ### 2️⃣ API 키 설정
 
