@@ -60,7 +60,7 @@ services:
       timeout: 3s
       retries: 30
   api:
-    image: ${API_IMAGE:-zsoo108/eatlog-backend:latest}
+    image: ${API_IMAGE:-zsoo108/eatlog-backend:demo-100-v1}
     restart: unless-stopped
     depends_on:
       db:
@@ -72,7 +72,7 @@ services:
       EATLOG_COOKIE_SECURE: "0"
       EATLOG_AUTH_DEV_MODE: ${EATLOG_AUTH_DEV_MODE:-0}
       EATLOG_LEGACY_AUTH_ENABLED: "0"
-      EATLOG_SEED_DEMO_STORES: "0"
+      EATLOG_SEED_DEMO_STORES: "1"
       EATLOG_MEDIA_STORAGE: local
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       EATLOG_OPENAI_MODEL: ${EATLOG_OPENAI_MODEL:-}
@@ -101,14 +101,16 @@ services:
         os.environ["DATABASE_URL"] = f"postgresql://eatlog:{password}@db:5432/eatlog"
         os.environ["EATLOG_PERSON_KEY_SECRET"] = Path("/keys/person").read_text()
         os.execvp(sys.argv[1], sys.argv[1:])
-    command: ["sh", "-ec", "python scripts/migrate_auth.py && exec python -m uvicorn eatlog_api.main:app --host 0.0.0.0 --port 8000"]
+    command: ["sh", "-ec", "python bootstrap.py && exec python -m uvicorn eatlog_api.main:app --host 0.0.0.0 --port 8000"]
     volumes:
       - media:/app/var/media
+      - seed_state:/app/.private
       - credentials:/keys:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
       interval: 5s
       timeout: 4s
+      start_period: 10m
       retries: 20
   web:
     image: ${WEB_IMAGE:-zsoo108/eatlog-frontend:latest}
@@ -126,4 +128,5 @@ services:
 volumes:
   data:
   credentials:
+  seed_state:
   media:
