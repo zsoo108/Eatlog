@@ -26,15 +26,8 @@ EatLog는 고객과 식당 운영자가 함께 쓰는 웹 서비스입니다. �
 
 ## 🚀 시작하기
 
-<table>
-  <thead>
-    <tr><th align="left" width="220">이용 방법</th><th align="left" width="740">매장 데이터</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><a href="https://eatlog-jisoo.vercel.app/"><strong>웹에서 바로 체험</strong></a></td><td>설치 없이 가상 매장 100곳을 둘러볼 수 있습니다.</td></tr>
-    <tr><td><strong>내 PC에서 Docker로 실행</strong></td><td>빈 DB에 가상 매장 100곳과 메뉴·사진을 자동으로 등록합니다. 기존 매장이 있으면 건너뜁니다.</td></tr>
-  </tbody>
-</table>
+- **설치 없이 이용하기**　[웹에서 바로 체험](https://eatlog-jisoo.vercel.app/)
+- **내 PC에서 실행하기**　[compose.yaml 열기](compose.yaml) 후 아래 Docker 실행 가이드를 따라 주세요.
 
 ## 🐳 Docker 실행 가이드
 
