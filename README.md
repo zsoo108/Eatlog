@@ -1,8 +1,8 @@
 # EatLog
 
-[웹에서 체험하기](https://eatlog-jisoo.vercel.app/) · [독립형 Docker 실행](deploy/personal/standalone.md)
+[웹에서 체험하기](https://eatlog-jisoo.vercel.app/) · [Docker 실행 가이드](deploy/personal/standalone.md)
 
-개인 배포는 Vercel 웹과 Railway API·PostgreSQL을 사용합니다. 독립형 Docker는 별도 로컬 DB를 사용합니다.
+개인 배포는 Vercel 웹과 Railway API·PostgreSQL을 사용합니다. Docker로 실행하면 PC에 별도의 PostgreSQL DB가 생성됩니다.
 
 ## 개발 환경
 
