@@ -14,17 +14,27 @@
 
 EatLog는 고객과 식당 운영자가 함께 쓰는 웹 서비스입니다. 한 계정으로 이용할 수 있고, 매장 권한이 있는 사용자는 매장 모드로 전환할 수 있습니다.
 
-| 모드 | 주요 기능 |
-| --- | --- |
-| 🍴 고객 | 매장 검색 · 예약 · 웨이팅 · 방문 기록 · AI 챗봇 |
-| 🏪 매장 | 예약·대기 관리 · 고객 관리(CRM) · AI 상담과 보고서 |
+<table>
+  <thead>
+    <tr><th align="left" width="220">모드</th><th align="left" width="740">주요 기능</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>🍴 고객</td><td>매장 검색 · 예약 · 웨이팅 · 방문 기록 · AI 챗봇</td></tr>
+    <tr><td>🏪 매장</td><td>예약·대기 관리 · 고객 관리(CRM) · AI 상담과 보고서</td></tr>
+  </tbody>
+</table>
 
 ## 🚀 시작하기
 
-| 이용 방법 | 매장 데이터 |
-| --- | --- |
-| [**웹에서 바로 체험**](https://eatlog-jisoo.vercel.app/) | 설치 없이 가상 매장 100곳을 둘러볼 수 있습니다. |
-| **내 PC에서 Docker로 실행** | 빈 DB에 가상 매장 100곳과 메뉴·사진을 자동으로 등록합니다. 기존 매장이 있으면 건너뜁니다. |
+<table>
+  <thead>
+    <tr><th align="left" width="220">이용 방법</th><th align="left" width="740">매장 데이터</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://eatlog-jisoo.vercel.app/"><strong>웹에서 바로 체험</strong></a></td><td>설치 없이 가상 매장 100곳을 둘러볼 수 있습니다.</td></tr>
+    <tr><td><strong>내 PC에서 Docker로 실행</strong></td><td>빈 DB에 가상 매장 100곳과 메뉴·사진을 자동으로 등록합니다. 기존 매장이 있으면 건너뜁니다.</td></tr>
+  </tbody>
+</table>
 
 ## 🐳 Docker 실행 가이드
 
@@ -101,11 +111,16 @@ docker-compose up -d
 <details>
 <summary><strong>⏯️ 중지 · 종료 · 다시 실행</strong></summary>
 
-| 작업 | 명령어 |
-| --- | --- |
-| 일시 중지 | `docker-compose stop` |
-| 종료 | `docker-compose down` |
-| 다시 실행 | `docker-compose up -d` |
+<table>
+  <thead>
+    <tr><th align="left" width="220">작업</th><th align="left" width="740">명령어</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>일시 중지</td><td><code>docker-compose stop</code></td></tr>
+    <tr><td>종료</td><td><code>docker-compose down</code></td></tr>
+    <tr><td>다시 실행</td><td><code>docker-compose up -d</code></td></tr>
+  </tbody>
+</table>
 
 저장된 매장·예약·사진과 인증 정보를 유지하려면 종료 명령에 `-v`를 붙이지 마세요.
 
@@ -117,13 +132,18 @@ docker-compose up -d
 
 ## 🛠️ 기술 스택
 
-| 구분 | 사용 기술 |
-| --- | --- |
-| 프론트엔드 | React · TypeScript · MUI · Vite |
-| 백엔드 | Python · FastAPI · psycopg |
-| 데이터베이스 | PostgreSQL |
-| 웹 배포 | Vercel · Railway |
-| 로컬 실행 | Docker Compose · Nginx |
+<table>
+  <thead>
+    <tr><th align="left" width="220">구분</th><th align="left" width="740">사용 기술</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>프론트엔드</td><td>React · TypeScript · MUI · Vite</td></tr>
+    <tr><td>백엔드</td><td>Python · FastAPI · psycopg</td></tr>
+    <tr><td>데이터베이스</td><td>PostgreSQL</td></tr>
+    <tr><td>웹 배포</td><td>Vercel · Railway</td></tr>
+    <tr><td>로컬 실행</td><td>Docker Compose · Nginx</td></tr>
+  </tbody>
+</table>
 
 ## 💻 개발 환경
 
@@ -162,25 +182,35 @@ docker-compose up -d
 <details>
 <summary><strong>📁 프로젝트 폴더 구조</strong></summary>
 
-| 경로 | 책임 |
-| --- | --- |
-| `apps/web/` | 단일 React·TypeScript·MUI 웹 앱. 고객·매장 영역과 공통 모드 전환·테마 |
-| `apps/api/` | 단일 FastAPI 앱. 업무 도메인별 모듈은 [모듈 지도](docs/architecture/module-map.md)에 정의 |
-| `packages/contracts/` | OpenAPI 원본과 파생 TypeScript 타입의 관리 위치 |
-| `database/reference/` | Notion 논리 ERD와 확보한 원본 자료 |
-| `database/migrations/`, `database/seeds/` | DB 스키마 변경과 가상 데이터 |
-| `docs/sources/` | Notion 출처·확인 상태 |
-| `docs/requirements/`, `docs/flows/`, `docs/architecture/`, `docs/decisions/`, `docs/team/` | 요구사항 추적, 흐름, 설계, 미결정 사항, 협업 규칙 |
-| `tests/`, `scripts/` | 검증과 개발 보조 도구 |
+<table>
+  <thead>
+    <tr><th align="left" width="220">경로</th><th align="left" width="740">책임</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>apps/web/</code></td><td>단일 React·TypeScript·MUI 웹 앱. 고객·매장 영역과 공통 모드 전환·테마</td></tr>
+    <tr><td><code>apps/api/</code></td><td>단일 FastAPI 앱. 업무 도메인별 모듈은 <a href="docs/architecture/module-map.md">모듈 지도</a>에 정의</td></tr>
+    <tr><td><code>packages/contracts/</code></td><td>OpenAPI 원본과 파생 TypeScript 타입의 관리 위치</td></tr>
+    <tr><td><code>database/reference/</code></td><td>Notion 논리 ERD와 확보한 원본 자료</td></tr>
+    <tr><td><code>database/migrations/</code><br><code>database/seeds/</code></td><td>DB 스키마 변경과 가상 데이터</td></tr>
+    <tr><td><code>docs/sources/</code></td><td>Notion 출처·확인 상태</td></tr>
+    <tr><td><code>docs/requirements/</code><br><code>docs/flows/</code><br><code>docs/architecture/</code><br><code>docs/decisions/</code><br><code>docs/team/</code></td><td>요구사항 추적, 흐름, 설계, 미결정 사항, 협업 규칙</td></tr>
+    <tr><td><code>tests/</code><br><code>scripts/</code></td><td>검증과 개발 보조 도구</td></tr>
+  </tbody>
+</table>
 
 </details>
 
 ## 📚 프로젝트 문서
 
-| 주제 | 문서 |
-| --- | --- |
-| 기획 | [기능 추적표](docs/requirements/traceability.md) · [와이어프레임 대조표](docs/requirements/wireframe-reconciliation.md) · [디자인 시스템](docs/architecture/design-system.md) |
-| 데이터와 권한 | [데이터 모델](docs/architecture/data-model.md) · [권한 원칙](docs/architecture/access-control.md) · [가상 매장 유형](database/seeds/persona-scenarios.md) |
-| 인증 | [공통 인증 계약](docs/architecture/auth-contract.md) · [인증 구현 현황](docs/architecture/auth-implementation.md) |
-| 팀 협업 | [담당 업무](docs/team/roles.md) · [개발 순서](docs/team/development-pipeline.md) · [개발 도구 선택](docs/decisions/tooling.md) |
-| 참고 자료 | [출처 목록](docs/sources/index.md) · [결정 목록](docs/decisions/open-questions.md) |
+<table>
+  <thead>
+    <tr><th align="left" width="220">주제</th><th align="left" width="740">문서</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>기획</td><td><a href="docs/requirements/traceability.md">기능 추적표</a> · <a href="docs/requirements/wireframe-reconciliation.md">와이어프레임 대조표</a> · <a href="docs/architecture/design-system.md">디자인 시스템</a></td></tr>
+    <tr><td>데이터와 권한</td><td><a href="docs/architecture/data-model.md">데이터 모델</a> · <a href="docs/architecture/access-control.md">권한 원칙</a> · <a href="database/seeds/persona-scenarios.md">가상 매장 유형</a></td></tr>
+    <tr><td>인증</td><td><a href="docs/architecture/auth-contract.md">공통 인증 계약</a> · <a href="docs/architecture/auth-implementation.md">인증 구현 현황</a></td></tr>
+    <tr><td>팀 협업</td><td><a href="docs/team/roles.md">담당 업무</a> · <a href="docs/team/development-pipeline.md">개발 순서</a> · <a href="docs/decisions/tooling.md">개발 도구 선택</a></td></tr>
+    <tr><td>참고 자료</td><td><a href="docs/sources/index.md">출처 목록</a> · <a href="docs/decisions/open-questions.md">결정 목록</a></td></tr>
+  </tbody>
+</table>
