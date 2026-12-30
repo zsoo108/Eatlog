@@ -124,8 +124,6 @@ docker-compose pull
 docker-compose up -d
 ```
 
-`init`이 DB 비밀번호와 본인 확인용 키를 자동 생성해 Docker 볼륨에 보관합니다. `init`이 `Exited (0)`으로 표시되면 정상입니다.
-
 ---
 
 ## 5️⃣ 실행 중인 서비스 중지
