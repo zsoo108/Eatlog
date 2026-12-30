@@ -8,7 +8,6 @@
 다른 PC에서는 이 폴더의 compose.yaml만 복사한 뒤 해당 폴더에서 첫 줄을 건너뛰고 실행한다.
 기본 실행에는 Docker Desktop과 `compose.yaml`만 필요하다. AI·소셜 로그인을 쓸 때만 같은 폴더에 개인 `.env`를 둔다.
 
-- 새 DB는 `init`이 DB 비밀번호와 본인 확인용 키를 자동 생성해 `credentials` 볼륨에 저장한다. `init`이 종료 코드 0으로 끝나면 정상이다.
 - DB와 `credentials` 볼륨을 함께 보관한다. 비밀값을 확인하거나 공유할 필요가 없다.
 
 ```powershell
