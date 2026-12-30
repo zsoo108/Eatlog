@@ -4,6 +4,17 @@
 
 개인 배포는 Vercel 웹과 Railway API·PostgreSQL을 사용합니다. Docker로 실행하면 PC에 별도의 PostgreSQL DB가 생성됩니다.
 
+## Docker로 실행하기
+
+Docker Desktop을 켜고 [compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 빈 폴더에 저장하세요. 해당 폴더에서 **Git Bash**를 열고 실행하면 준비가 끝난 뒤 브라우저에 [EatLog](http://localhost/)가 열립니다.
+
+```bash
+docker-compose pull
+docker-compose up -d --wait && start http://localhost/
+```
+
+새 설치는 `.env` 없이 실행됩니다. AI와 소셜 로그인 등은 [환경 변수 설정](deploy/personal/standalone.md)을 참고하세요. 로컬 DB에는 개인 배포의 가상 매장 100곳이 포함되지 않습니다.
+
 ## 개발 환경
 
 [**EatLog 사이트 바로가기 ↗**](https://eatlog-jisoo.vercel.app/)
@@ -38,7 +49,7 @@ EatLog는 식당 운영자를 위한 B2B CRM과 고객의 음식점 탐색·예�
 
    `http://localhost:5173`에서 로그인 화면을 봅니다. 소셜 로그인 테스트 중에는 브라우저 주소와 OAuth 콜백 모두 `localhost`를 사용해야 세션 쿠키가 같은 호스트에 남습니다. 웹 개발 서버는 `/api` 요청을 기본 8000번 포트로 전달하고, 다른 포트를 쓰는 경우 개인 `apps/web/.env`의 `EATLOG_API_PROXY_TARGET`을 읽습니다. 비로그인 상태에서는 고객·CRM 화면을 열지 않습니다.
 
-4. 인증 API와 DB를 실행할 때 루트의 `docker compose up -d postgres`를 실행하고 `.env.example`을 참고해 환경 변수를 설정합니다. 인증 마이그레이션·가상 계정 시드 실행 순서는 [인증 구현 현황](docs/architecture/auth-implementation.md)에 있습니다. 예시 DB 비밀번호는 로컬 개발용입니다.
+4. 인증 API와 DB를 실행할 때 루트의 `docker compose -f compose.dev.yaml up -d postgres`를 실행하고 `.env.example`을 참고해 환경 변수를 설정합니다. 인증 마이그레이션·가상 계정 시드 실행 순서는 [인증 구현 현황](docs/architecture/auth-implementation.md)에 있습니다. 예시 DB 비밀번호는 로컬 개발용입니다.
 
 ## 폴더 책임
 
