@@ -6,7 +6,17 @@
 
 ## Docker로 실행하기
 
-Docker Desktop을 켜고 [compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)을 빈 폴더에 저장하세요. 새 설치 시 DB 비밀번호는 자동 생성됩니다.
+### 사전 준비
+
+| 준비 항목 | 필요한 이유 |
+| --- | --- |
+| **Docker Desktop** (Compose 포함) | PC에서 웹·API·DB 컨테이너를 실행합니다. |
+| **Git Bash** (Windows 기준) | 실행 폴더에서 Docker 명령어를 입력하는 터미널입니다. |
+| [**compose.yaml 다운로드**](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) | 웹·API·DB를 한 번에 실행하고 서로 연결하는 설정 파일입니다. |
+| **`.env`** (선택) | AI·소셜 로그인·외부 매장 검색에 필요한 본인의 API 키를 저장합니다. |
+
+**DB 비밀번호를 입력하지 않아도 되는 이유**  
+백엔드가 PostgreSQL에 접속할 때 쓰는 비밀번호는 첫 실행 시 `init`이 PC마다 다르게 만들어 Docker 볼륨에 저장합니다. 이후에도 같은 값을 사용하므로 `.env`에 적을 필요가 없습니다.
 
 ### .env 파일 설정
 
@@ -56,7 +66,7 @@ JEV_MODE=off
 
 ### 실행
 
-해당 폴더에서 **Git Bash**를 열고 아래 명령어를 실행하세요.
+Docker Desktop을 켜고 `compose.yaml`을 저장한 폴더에서 **Git Bash**를 열고 아래 명령어를 실행하세요.
 
 ```bash
 docker-compose pull
