@@ -18,7 +18,7 @@
 
 - Docker Desktop (Docker Compose 포함)
 - Git Bash (Windows 기준)
-- [배포용 compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.yaml) 다운로드
+- [배포용 compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) 다운로드
 
 **새 설치는 `.env` 없이 3단계로 진행할 수 있습니다.** AI·소셜 로그인은 2단계를 참고하세요.
 
@@ -32,7 +32,7 @@
 
 ## 1️⃣ compose.yaml 파일 다운로드
 
-[GitHub에서 compose.yaml 다운로드](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.yaml)
+[GitHub에서 compose.yaml 다운로드](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)
 
 다운로드한 파일을 프로젝트 폴더에 넣습니다.
 
@@ -108,7 +108,7 @@ Docker Desktop을 켜고 `compose.yaml`이 있는 폴더에서 **Git Bash**를 �
 
 ```bash
 docker-compose pull
-docker-compose up -d
+docker-compose up -d --wait && start http://localhost/
 ```
 
 새 DB는 `init`이 두 값을 자동 생성해 Docker 볼륨에 보관합니다. `init`이 `Exited (0)`으로 표시되면 정상입니다.
@@ -134,14 +134,14 @@ docker-compose stop
 ## 6️⃣ 중지 후 다시 실행
 
 ```bash
-docker-compose up -d
+docker-compose up -d --wait && start http://localhost/
 ```
 
 ---
 
 ## 7️⃣ 서비스 접속
 
-브라우저에서 [http://localhost/](http://localhost/)를 엽니다.
+Git Bash에서 실행하면 준비가 끝난 뒤 브라우저가 열립니다. 자동으로 열리지 않으면 [http://localhost/](http://localhost/)를 엽니다.
 
 ---
 
