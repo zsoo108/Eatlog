@@ -1,14 +1,59 @@
 name: eatlog-personal-local
 services:
+  init:
+    image: zsoo108/eatlog-backend:latest
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    restart: "no"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      EATLOG_PERSON_KEY_SECRET: ${EATLOG_PERSON_KEY_SECRET:-}
+    volumes:
+      - data:/existing:ro
+      - credentials:/keys
+    entrypoint:
+      - python
+      - -c
+      - |
+        import fcntl, os, secrets
+        from pathlib import Path
+        root = Path("/keys")
+        lock = (root / ".lock").open("a")
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        password, identity = root / "db", root / "person"
+        if password.is_file() and identity.is_file():
+            if not password.stat().st_size or not identity.stat().st_size:
+                raise SystemExit("Empty credential file. Restore the credentials volume.")
+            raise SystemExit(0)
+        existing = (Path("/existing") / "PG_VERSION").exists()
+        if existing and not all(os.getenv(k) for k in ("POSTGRES_PASSWORD", "EATLOG_PERSON_KEY_SECRET")):
+            raise SystemExit("Existing DB: restore the original POSTGRES_PASSWORD and EATLOG_PERSON_KEY_SECRET in .env before first migration.")
+        os.umask(0o077)
+        for path, name in [(password, "POSTGRES_PASSWORD"), (identity, "EATLOG_PERSON_KEY_SECRET")]:
+            value = os.getenv(name) if existing else secrets.token_hex(32)
+            if path.exists():
+                if existing and path.read_text() != value:
+                    raise SystemExit("Credential conflict. Restore the original credentials volume.")
+                continue
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(value)
+            os.chown(tmp, 10001, 10001)
+            tmp.chmod(0o444 if path == password else 0o400)
+            tmp.replace(path)
   db:
+    depends_on:
+      init:
+        condition: service_completed_successfully
     image: postgres:17
     restart: unless-stopped
     environment:
       POSTGRES_USER: eatlog
       POSTGRES_DB: eatlog
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a private hex password}
+      POSTGRES_PASSWORD_FILE: /keys/db
     volumes:
       - data:/var/lib/postgresql/data
+      - credentials:/keys:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "eatlog", "-d", "eatlog"]
       interval: 3s
@@ -21,8 +66,6 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://eatlog:${POSTGRES_PASSWORD:?required}@db:5432/eatlog
-      EATLOG_PERSON_KEY_SECRET: ${EATLOG_PERSON_KEY_SECRET:?Set a private key}
       EATLOG_WEB_ORIGINS: http://localhost,http://localhost:80,http://localhost:5173,http://127.0.0.1,http://127.0.0.1:5173
       EATLOG_WEB_AUTH_URL: http://localhost/?page=login
       EATLOG_API_PUBLIC_URL: http://localhost
@@ -47,9 +90,21 @@ services:
       EATLOG_KAKAO_CLIENT_SECRET: ${EATLOG_KAKAO_CLIENT_SECRET:-}
       EATLOG_NAVER_CLIENT_ID: ${EATLOG_NAVER_CLIENT_ID:-}
       EATLOG_NAVER_CLIENT_SECRET: ${EATLOG_NAVER_CLIENT_SECRET:-}
+    entrypoint:
+      - python
+      - -c
+      - |
+        import os, sys
+        from pathlib import Path
+        from urllib.parse import quote
+        password = quote(Path("/keys/db").read_text(), safe="")
+        os.environ["DATABASE_URL"] = f"postgresql://eatlog:{password}@db:5432/eatlog"
+        os.environ["EATLOG_PERSON_KEY_SECRET"] = Path("/keys/person").read_text()
+        os.execvp(sys.argv[1], sys.argv[1:])
     command: ["sh", "-ec", "python scripts/migrate_auth.py && exec python -m uvicorn eatlog_api.main:app --host 0.0.0.0 --port 8000"]
     volumes:
       - media:/app/var/media
+      - credentials:/keys:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
       interval: 5s
@@ -70,4 +125,5 @@ services:
       retries: 10
 volumes:
   data:
+  credentials:
   media:
