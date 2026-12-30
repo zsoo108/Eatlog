@@ -2,6 +2,7 @@
 !deploy/personal/seed.py
 !deploy/personal/bootstrap.py
 !deploy/personal/demo_media.py
+!deploy/personal/social.py
 !scripts/seed_reservation_stores.py
 !scripts/demo_reservation_stores*.json
 !scripts/demo_reservation_images/**/*.webp
