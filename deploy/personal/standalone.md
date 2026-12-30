@@ -20,7 +20,7 @@
 | --- | --- |
 | **Docker Desktop** (Compose 포함) | PC에서 웹·API·DB 컨테이너를 실행합니다. |
 | **Git Bash** (Windows 기준) | 실행 폴더에서 Docker 명령어를 입력하는 터미널입니다. |
-| [**compose.yaml 다운로드**](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) | 웹·API·DB를 한 번에 실행하고 서로 연결하는 설정 파일입니다. |
+| [**compose.yaml 열기**](../../compose.yaml) | 웹·API·DB를 한 번에 실행하고 서로 연결하는 설정 파일입니다. |
 | **`.env`** | AI 챗봇·보고서·소셜 로그인·외부 매장 검색에 필요한 키를 입력합니다. |
 
 ---
@@ -33,9 +33,9 @@
 
 ## 1️⃣ compose.yaml 파일 다운로드
 
-[GitHub에서 compose.yaml 다운로드](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml)
-
-다운로드한 파일을 프로젝트 폴더에 넣습니다.
+1. [**compose.yaml 열기**](../../compose.yaml)를 클릭합니다.
+2. 파일 오른쪽 위의 **⬇ Download raw file** 버튼을 누릅니다.
+3. 내려받은 `compose.yaml`을 프로젝트 폴더에 넣습니다.
 
 ```text
 C:/project
