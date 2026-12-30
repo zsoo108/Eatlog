@@ -1,5 +1,19 @@
 # EatLog 개인 PC용 Docker 배포
 
+## 개인 웹 배포와 매장 목록 공유
+
+[compose.shared.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/deploy/personal/compose.shared.yaml)을 받아 같은 폴더에서 실행한다. 별도 DB, 매장 등록, `.env`가 필요 없다. 인터넷 연결이 필요하다.
+
+```bash
+docker-compose -f compose.shared.yaml up -d
+```
+
+[공유 화면](http://localhost:8180/)은 개인 배포 API의 공개 매장 목록·상세·사진을 조회한다. 소셜 로그인부터는 [개인 배포 사이트](https://eatlog-jisoo.vercel.app/)에서 이어서 사용한다. 예약 등 변경 사항은 그 사이트의 DB에 반영된다. 로컬에서는 공개 정보만 조회하며 로그인 세션을 공유하지 않는다.
+
+종료할 때는 `docker-compose -f compose.shared.yaml down`을 실행한다.
+
+## 독립 실행 (로컬 DB)
+
 저장소 루트에서 PowerShell로 실행한다. 팀 환경과 개발 DB는 사용하지 않는다.
 다른 PC에서는 이 폴더의 compose.yaml만 복사한 뒤 해당 폴더에서 첫 줄을 건너뛰고 실행한다.
 기본 실행에는 Docker Desktop과 `compose.yaml`만 필요하다. AI·소셜 로그인을 쓸 때만 같은 폴더에 개인 `.env`를 둔다.
