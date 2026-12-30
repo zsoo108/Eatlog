@@ -104,14 +104,12 @@ Docker Desktop을 켜고 `compose.yaml`이 있는 폴더에서 **Git Bash**를 �
 
 ## 4️⃣ 서버 최신 이미지 다운로드 및 실행
 
-> **구버전 DB를 처음 이전할 때만** 기존 `POSTGRES_PASSWORD`와 `EATLOG_PERSON_KEY_SECRET`이 있는 원래 `.env`를 사용하세요.
-
 ```bash
 docker-compose pull
 docker-compose up -d
 ```
 
-새 DB는 `init`이 두 값을 자동 생성해 Docker 볼륨에 보관합니다. `init`이 `Exited (0)`으로 표시되면 정상입니다.
+`init`이 DB 비밀번호와 본인 확인용 키를 자동 생성해 Docker 볼륨에 보관합니다. `init`이 `Exited (0)`으로 표시되면 정상입니다.
 
 ---
 
