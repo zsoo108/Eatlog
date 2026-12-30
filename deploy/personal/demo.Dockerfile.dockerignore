@@ -1,0 +1,8 @@
+**
+!deploy/personal/seed.py
+!deploy/personal/bootstrap.py
+!deploy/personal/demo_media.py
+!scripts/seed_reservation_stores.py
+!scripts/demo_reservation_stores*.json
+!scripts/demo_reservation_images/**/*.webp
+!scripts/demo_reservation_images/**/*.png
