@@ -24,11 +24,6 @@ EatLog는 고객과 식당 운영자가 함께 쓰는 웹 서비스입니다. �
   </tbody>
 </table>
 
-## 🚀 시작하기
-
-- **설치 없이 이용하기**　[웹에서 바로 체험](https://eatlog-jisoo.vercel.app/)
-- **내 PC에서 실행하기**　[compose.yaml 열기](compose.yaml) 후 아래 Docker 실행 가이드를 따라 주세요.
-
 ## 🐳 Docker 실행 가이드
 
 ### 1️⃣ 실행 폴더 준비
