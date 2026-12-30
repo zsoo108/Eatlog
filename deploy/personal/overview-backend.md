@@ -14,14 +14,17 @@
 
 ---
 
-## 🔧 사전 준비 (필수)
+## 🔧 사전 준비
 
-- Docker Desktop (Docker Compose 포함)
-- Git Bash (Windows 기준)
-- [배포용 compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) 다운로드
-- AI·소셜 로그인·외부 매장 검색을 사용하려면 같은 폴더에 `.env` 생성
+| 준비 항목 | 필요한 이유 |
+| --- | --- |
+| **Docker Desktop** (Compose 포함) | PC에서 웹·API·DB 컨테이너를 실행합니다. |
+| **Git Bash** (Windows 기준) | 실행 폴더에서 Docker 명령어를 입력하는 터미널입니다. |
+| [**compose.yaml 다운로드**](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) | 웹·API·DB를 한 번에 실행하고 서로 연결하는 설정 파일입니다. |
+| **`.env`** (선택) | AI·소셜 로그인·외부 매장 검색에 필요한 본인의 API 키를 저장합니다. |
 
-새 설치 시 DB 비밀번호는 자동 생성됩니다. 기본 실행은 `.env` 없이 가능합니다.
+**DB 비밀번호를 입력하지 않아도 되는 이유**  
+백엔드가 PostgreSQL에 접속할 때 쓰는 비밀번호는 첫 실행 시 `init`이 PC마다 다르게 만들어 Docker 볼륨에 저장합니다. 이후에도 같은 값을 사용하므로 `.env`에 적을 필요가 없습니다.
 
 ---
 
