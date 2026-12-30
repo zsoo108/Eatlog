@@ -19,10 +19,9 @@
 - Docker Desktop (Docker Compose 포함)
 - Git Bash (Windows 기준)
 - [배포용 compose.yaml](https://raw.githubusercontent.com/zsoo108/Eatlog/main/compose.yaml) 다운로드
+- AI·소셜 로그인·외부 매장 검색을 사용하려면 같은 폴더에 `.env` 생성
 
-**실행 후 브라우저에서 [http://localhost/](http://localhost/)를 여세요.
-
-새 설치는 `.env` 없이 3단계로 진행할 수 있습니다.** AI·소셜 로그인은 2단계를 참고하세요.
+새 설치 시 DB 비밀번호는 자동 생성됩니다. 기본 실행은 `.env` 없이 가능합니다.
 
 ---
 
@@ -45,7 +44,7 @@ C:/project
 
 ---
 
-## 2️⃣ 환경 변수 설정 (선택)
+## 2️⃣ 환경 변수 설정 (.env 파일 생성)
 
 ### 2-1. .env 파일 생성
 
@@ -81,7 +80,6 @@ EATLOG_KAKAO_CLIENT_SECRET=
 EATLOG_NAVER_CLIENT_ID=
 EATLOG_NAVER_CLIENT_SECRET=
 
-# 선택 기능 · 최신 compose.yaml 필요
 # Manus · 보고서 편집
 MANUS_API_KEY=
 
@@ -149,6 +147,7 @@ docker-compose up -d
 
 ## 📌 참고 사항
 
+- 로컬 DB에는 개인 배포의 가상 매장 100곳이 포함되지 않습니다.
 - DB와 비밀값을 유지하려면 `docker-compose down -v`를 사용하지 마세요.
 - `.env` 파일은 GitHub에 올리지 마세요.
 - API 키는 반드시 **본인의 키**를 사용하세요.
